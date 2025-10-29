@@ -1,0 +1,316 @@
+/* ==============================
+   RESET & BASE
+   ============================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Định nghĩa màu sắc và font cho giao diện theo chủ đề Lười Biếng (Lazy/Comfortable Theme) */
+:root {
+    --color-primary: #4f46e5;
+    /* Indigo - Xanh Tím */
+    --color-secondary: #1e3a8a;
+    /* Dark Blue - Xanh Đậm */
+    --color-text: #1f2937;
+    /* Gray 800 - Văn bản */
+    --color-light: #ffffff;
+    /* Trắng tinh */
+    --color-white: #ffffff;
+    --color-accent: #f97316;
+    /* Orange - Cam Nổi Bật */
+    --color-dark-start: #dbeafe;
+    /* Pale blue start - MÀU NỀN ĐẬM START */
+    --color-dark-end: #f9fafb;
+    /* Light Gray End - MÀU NỀN NHẠT END */
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    /* Áp dụng Gradient từ Đậm sang Nhạt cho Body */
+    background: linear-gradient(to bottom, var(--color-dark-start) 0%, var(--color-light) 70%);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: min(1100px, 95%);
+    margin: 0 auto;
+}
+
+/* ==============================
+   HEADER & NAVIGATION
+   ============================== */
+.site-header {
+    background-color: var(--color-white);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 0.25rem 0;
+    font-weight: 600;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* ==============================
+   MAIN CONTENT - HERO
+   ============================== */
+.main-content {
+    flex-grow: 1;
+    padding: 3rem 0;
+}
+
+.hero {
+    /* Gradient mới: Xanh Sâu */
+    background: linear-gradient(140deg, #1e3a8a 10%, #3b82f6 90%);
+    color: var(--color-white);
+    padding: 3.5rem;
+    /* Tăng padding */
+    border-radius: 20px;
+    /* Bo góc lớn hơn */
+    /* Đổ bóng sâu hơn để nổi bật */
+    box-shadow: 0 25px 60px rgba(30, 64, 175, 0.7);
+    transition: transform 0.4s ease-in-out;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    /* Viền trắng mờ */
+}
+
+.hero:hover {
+    transform: translateY(-8px);
+    /* Nhấc lên nhiều hơn */
+}
+
+/* Thẻ chứa Brand và Tagline đã được chuyển vào Hero */
+.hero .left {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.hero .brand {
+    font-size: 3rem;
+    /* Tăng kích thước đáng kể */
+    font-weight: 900;
+    color: var(--color-white);
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    /* Shadow mạnh hơn */
+}
+
+.hero .tagline {
+    font-size: 1.3rem;
+    /* Tăng kích thước */
+    color: #c7d2fe;
+}
+
+.hero-body {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.hero-text {
+    flex: 2;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 24px;
+    border-radius: 16px;
+    /* Bo góc lớn hơn */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    /* Hiệu ứng kính mờ mạnh hơn */
+}
+
+.hero-text p {
+    font-size: 1.25rem;
+    /* Tăng kích thước chữ */
+    margin-bottom: 1.2rem;
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 280px;
+    /* Tăng kích thước tối thiểu */
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s ease-in-out;
+}
+
+.hero-image img:hover {
+    transform: scale(1.08) rotate(2deg);
+    /* Hiệu ứng nổi bật hơn */
+}
+
+/* ==============================
+   INTRO FEATURES & BUTTON
+   ============================== */
+.intro-features {
+    margin-top: 5rem;
+    /* Tăng khoảng cách trên */
+    padding: 3rem;
+    /* Tăng padding */
+    background-color: var(--color-white);
+    border-radius: 20px;
+    /* Bo góc lớn hơn */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.intro-features:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.intro-features h3 {
+    font-size: 2.2rem;
+    /* Tăng kích thước */
+    color: var(--color-secondary);
+    margin-bottom: 2.5rem;
+    font-weight: 800;
+}
+
+.btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    /* Tăng kích thước nút */
+    margin: 1rem 0 3rem 0;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 9999px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.6);
+}
+
+.btn-main:hover {
+    transform: translateY(-6px);
+    /* Nhấc lên nhiều hơn */
+    box-shadow: 0 20px 40px rgba(249, 115, 22, 0.9);
+}
+
+.intro-features ul {
+    list-style: none;
+    padding: 0;
+    /* CHỈnh thành 1 CỘT (Single Column) */
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 750px;
+    /* Giới hạn chiều rộng danh sách */
+    margin: 0 auto;
+    gap: 30px;
+    /* Tăng khoảng cách giữa các feature */
+    text-align: left;
+}
+
+.intro-features li {
+    font-size: 1.15rem;
+    /* Tăng kích thước chữ */
+    background-color: var(--color-dark-end);
+    /* Nền nhẹ nhàng cho từng feature */
+    padding: 2rem;
+    border-radius: 16px;
+    border-left: none;
+    /* Bỏ viền trái */
+    border-right: 8px solid var(--color-accent);
+    /* Đổi sang viền phải với màu Cam nổi bật */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.intro-features li:hover {
+    transform: translateX(15px);
+    /* Trượt sang phải rõ rệt hơn */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-color: #fff4e6;
+    /* Nền hơi cam khi hover */
+}
+
+.intro-features li .material-symbols-outlined {
+    font-size: 40px;
+    /* Icon lớn hơn */
+    color: var(--color-accent);
+    /* Icon dùng màu Cam */
+    flex-shrink: 0;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+.site-footer {
+    padding: 1.8rem 0;
+    /* Tăng padding footer */
+    background-color: var(--color-secondary);
+    color: #e2e8f0;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 5rem;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 768px) {
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero .brand {
+        font-size: 2.2rem;
+    }
+
+    .hero-body {
+        flex-direction: column-reverse;
+        gap: 2rem;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .intro-features {
+        margin-top: 3rem;
+        padding: 1.5rem;
+    }
+
+    .intro-features h3 {
+        font-size: 1.8rem;
+    }
+
+    /* Không cần thay đổi intro-features ul vì nó đã là 1 cột trên mọi kích thước */
+}

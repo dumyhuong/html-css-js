@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tỷ giá USD → VND</title>
+    <link rel="stylesheet" href="exchange.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Tỷ giá USD → VND</h1>
+    </header>
+
+    <main class="container">
+        <section class="exchange-widget">
+            <h2 class="section-title">Tỷ giá hiện tại</h2>
+            <p id="rate" class="rate-value">—</p>
+            <p id="date" class="date-text">Đang tải...</p>
+            <button id="refreshBtn" class="refresh-btn">🔄 Làm mới</button>
+        </section>
+
+        <div id="toast" class="toast hidden">Không thể tải dữ liệu tỷ giá.</div>
+        <!-- Widget USD→VND -->
+        <section class="usd-vnd-widget card card-wide">
+            <h3 class="widget-title">Tỷ giá nhanh USD → VND</h3>
+            <p id="usdVndRate" class="widget-rate">Đang tải...</p>
+            <button id="refreshUsdVnd" class="refresh-btn">Làm mới</button>
+            <p id="usdVndUpdated" class="updated-time">—</p>
+        </section>
+
+    </main>
+
+    <script src="exchange.js"></script>
+</body>
+
+</html>
